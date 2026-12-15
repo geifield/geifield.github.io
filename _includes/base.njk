@@ -5,23 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ description or site.description }}">
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
 </head>
 <body>
   <header class="site-header">
-    <a class="site-name" href="/">{{ site.title }}</a>
-    <nav>
-      <a href="/weeknotes/"{% if page.url.startsWith('/weeknotes') %} aria-current="page"{% endif %}>Weeknotes</a>
-      <a href="/blog/"{% if page.url.startsWith('/blog') %} aria-current="page"{% endif %}>Blog</a>
-      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    <a class="wordmark" href="/">{{ site.title }}<span class="dot" aria-hidden="true">✺</span></a>
+    <nav aria-label="Main">
+      <a class="pill" href="/weeknotes/"{% if page.url.startsWith('/weeknotes') %} aria-current="page"{% endif %}>Weeknotes</a>
+      <a class="pill" href="/blog/"{% if page.url.startsWith('/blog') %} aria-current="page"{% endif %}>Blog</a>
+      <a class="pill" href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>
   </header>
-  <main>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {% for i in range(0, 2) %}
+      <span>Weeknotes ✺ Blog posts ✺ New job ✺ Things that interest me ✺ Learning out loud ✺ Weeknotes ✺ Blog posts ✺ New job ✺ Things that interest me ✺ Learning out loud ✺&nbsp;</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <main class="{{ pageClass or 'page' }}">
     {{ content | safe }}
   </main>
+
   <footer class="site-footer">
-    <p>© {{ site.author }} · <a href="/feed.xml">Follow via RSS</a></p>
+    <p class="footer-big">Thanks for reading!</p>
+    <p>© {{ site.author }} · <a href="/feed.xml">Follow along via RSS</a></p>
   </footer>
 </body>
 </html>

@@ -3,7 +3,7 @@ layout: base.njk
 title: Weeknotes
 permalink: /weeknotes/
 ---
-<h1>Weeknotes</h1>
+<h1 class="page-title">Weeknotes</h1>
 <p class="lede">A short note each week: what I did, what I learned, what's next.</p>
 {% set items = collections.weeknotes | newestFirst %}
-{% include "post-list.njk" %}
+{% include "post-cards.njk" %}

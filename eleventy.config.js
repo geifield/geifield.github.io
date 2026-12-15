@@ -11,6 +11,10 @@ export default function (eleventyConfig) {
   // Copy images and styles straight onto the site.
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("css");
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2": "fonts/bricolage.woff2",
+    "node_modules/@fontsource/gochi-hand/files/gochi-hand-latin-400-normal.woff2": "fonts/gochi-hand.woff2",
+  });
 
   // Don't turn these instruction files into web pages.
   eleventyConfig.ignores.add("README.md");
