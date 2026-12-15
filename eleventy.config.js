@@ -16,6 +16,9 @@ export default function (eleventyConfig) {
     "node_modules/@fontsource/gochi-hand/files/gochi-hand-latin-400-normal.woff2": "fonts/gochi-hand.woff2",
   });
 
+  // A fresh number on every publish, so browsers fetch the newest styles.
+  eleventyConfig.addGlobalData("buildTime", Date.now());
+
   // Don't turn these instruction files into web pages.
   eleventyConfig.ignores.add("README.md");
   eleventyConfig.ignores.add("HOW-TO-WRITE.md");
