@@ -133,7 +133,7 @@ nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   transform: rotate(1.5deg);
 }
 .note {
-  position: absolute; left: -7.5rem; bottom: 38%; font-size: 1.5rem; transform: rotate(-6deg);
+  position: absolute; left: -7.5rem; bottom: 22%; font-size: 1.5rem; transform: rotate(-6deg);
   display: flex; align-items: flex-end; gap: 0.25rem;
 }
 .note svg { width: 3.5rem; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -201,6 +201,11 @@ code { font-size: 0.9em; background: var(--paper); border: 2px solid var(--ink);
 .site-footer a { color: var(--footer-text); }
 .site-footer a:hover { color: var(--ink); }
 .footer-big { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 800; font-stretch: 80%; text-transform: uppercase; margin: 0 0 0.5rem; color: var(--footer-head); }
+
+/* ---------- Medium screens: tuck the note under the photo ---------- */
+@media (max-width: 1150px) {
+  .note { left: -3rem; bottom: -3rem; }
+}
 
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
