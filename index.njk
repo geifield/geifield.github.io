@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+<section class="intro">
+  <h1>Hello, I'm {{ site.author }}.</h1>
+  <p>I've just started a new job, and I'm writing about it as I go: short <a href="/weeknotes/">weeknotes</a> every week, and longer <a href="/blog/">blog posts</a> when something deserves more thought.</p>
+</section>
+
+<section>
+  <h2>Latest weeknotes</h2>
+  {% set items = collections.weeknotes | newestFirst | take(5) %}
+  {% include "post-list.njk" %}
+</section>
+
+<section>
+  <h2>Latest blog posts</h2>
+  {% set items = collections.blog | newestFirst | take(5) %}
+  {% include "post-list.njk" %}
+</section>

@@ -1,0 +1,6 @@
+{
+  "layout": "post.njk",
+  "tags": ["posts", "blog"],
+  "kind": "Blog post",
+  "permalink": "/blog/{{ page.fileSlug }}/"
+}
