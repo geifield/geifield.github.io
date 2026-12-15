@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.language }}">
+<html lang="{{ site.language }}" data-theme="{{ site.theme or 'pop' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,13 +19,6 @@
     </nav>
   </header>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      {% for i in range(0, 2) %}
-      <span>Weeknotes ✺ Blog posts ✺ New job ✺ Things that interest me ✺ Learning out loud ✺ Weeknotes ✺ Blog posts ✺ New job ✺ Things that interest me ✺ Learning out loud ✺&nbsp;</span>
-      {% endfor %}
-    </div>
-  </div>
 
   <main class="{{ pageClass or 'page' }}">
     {{ content | safe }}

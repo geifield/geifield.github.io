@@ -8,14 +8,13 @@ pageClass: home
     <h1>Hi! I'm <span class="scribble">{{ site.firstName }}<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 6, 120 28, 180 14 S 270 8, 296 18" /></svg></span>.</h1>
     <p class="lede">I've just started a new job and I'm writing about it as I go. Short <strong>weeknotes</strong> every week, and longer <strong>blog posts</strong> about things that interest me.</p>
     <p class="buttons">
-      <a class="btn btn-red" href="/weeknotes/">Read the weeknotes →</a>
-      <a class="btn btn-blue" href="/blog/">Read the blog →</a>
+      <a class="btn btn-primary" href="/weeknotes/">Read the weeknotes →</a>
+      <a class="btn btn-secondary" href="/blog/">Read the blog →</a>
     </p>
   </div>
 
   <figure class="hero-photo">
     <img src="/images/george.jpg" width="900" height="1200" alt="{{ site.firstName }} standing on stepping stones across a shallow river in a leafy green woodland">
-    <span class="burst" aria-hidden="true">New<br>job!</span>
     <figcaption class="hand note">that's me! <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4 30 C 20 34, 40 26, 52 10 M 40 10 L 53 9 L 52 22" /></svg></figcaption>
   </figure>
 
@@ -25,14 +24,14 @@ pageClass: home
 </section>
 
 <section class="shelf">
-  <h2 class="label label-yellow">Latest weeknotes</h2>
+  <h2 class="label label-1">Latest weeknotes</h2>
   {% set items = collections.weeknotes | newestFirst | take(3) %}
   {% include "post-cards.njk" %}
   <p class="more"><a href="/weeknotes/">All weeknotes →</a></p>
 </section>
 
 <section class="shelf">
-  <h2 class="label label-pink">Latest blog posts</h2>
+  <h2 class="label label-2">Latest blog posts</h2>
   {% set items = collections.blog | newestFirst | take(3) %}{% set offset = 2 %}
   {% include "post-cards.njk" %}
   <p class="more"><a href="/blog/">All blog posts →</a></p>
