@@ -1,16 +1,15 @@
 ---
 title: My Great North Run
-summary: An animated map of my Great North Run 2026, all 13.1 miles from Newcastle to South Shields, run at my real pace.
+summary: An animated map of my Great North Run 2026, from Newcastle to South Shields, run at my real pace from my watch.
 date: 2026-09-13
 permalink: /cool-shit/great-north-run/
-finishTime: "2:01:52"  # official chip time, hours:minutes:seconds
 ---
 {# Route and timings come from _data/greatNorthRun.json, made from my Strava GPS file. #}
 {% set run = greatNorthRun %}
 <article class="gnr">
   <p class="post-meta"><span class="sticker">{{ kind }}</span> <time datetime="{{ page.date | isoDate }}">{{ page.date | niceDate }}</time></p>
   <h1>My Great North Run</h1>
-  <p class="lede">13.1 miles from Newcastle to South Shields, over the Tyne Bridge and down to the sea. This is my actual route and pace from my watch, sped up a lot. Press play and run it with me.</p>
+  <p class="lede">{{ greatNorthRun.miles }} miles from Newcastle to South Shields, over the Tyne Bridge and down to the sea. This is my actual route and pace from my watch, sped up a lot. Press play and run it with me.</p>
 
   <figure class="gnr-map" data-miles="{{ run.miles }}" data-finish="{{ run.finishSecs }}">
     <svg viewBox="0 0 1000 {{ run.H }}" role="img" aria-labelledby="gnr-map-title">
@@ -84,7 +83,7 @@ finishTime: "2:01:52"  # official chip time, hours:minutes:seconds
 
     <figcaption class="gnr-controls">
       <button class="btn btn-primary gnr-play" type="button">▶ Run it!</button>
-      <span class="gnr-readout" aria-live="off"><span class="gnr-mile">0.0</span> <span class="hand">of 13.1 miles</span></span>
+      <span class="gnr-readout" aria-live="off"><span class="gnr-mile">0.00</span> <span class="hand">of {{ run.miles }} miles</span></span>
       <span class="gnr-clock hand">⏱ 0:00:00</span>
       <span class="gnr-pace hand"></span>
       <span class="gnr-progress" aria-hidden="true"><span></span></span>
@@ -92,9 +91,9 @@ finishTime: "2:01:52"  # official chip time, hours:minutes:seconds
   </figure>
 
   <ul class="gnr-stats">
-    <li class="card c0"><span class="stat-big">13.1</span><span class="hand">miles</span></li>
-    <li class="card c2"><span class="stat-big">{{ finishTime }}</span><span class="hand">my finish time</span></li>
-    <li class="card c1"><span class="stat-big gnr-avg"></span><span class="hand">average per mile</span></li>
+    <li class="card c0"><span class="stat-big">{{ run.miles }}</span><span class="hand">miles</span></li>
+    <li class="card c2"><span class="stat-big">{{ run.finishLabel }}</span><span class="hand">my finish time</span></li>
+    <li class="card c1"><span class="stat-big">{{ run.avgLabel }}</span><span class="hand">average per mile</span></li>
     <li class="card c3"><span class="stat-big">1</span><span class="hand">medal ✺</span></li>
   </ul>
 
@@ -104,7 +103,7 @@ finishTime: "2:01:52"  # official chip time, hours:minutes:seconds
     <tbody></tbody>
   </table>
 
-  <p class="map-note hand">Route and splits from my watch. GPS always measures a bit long, so I've scaled it to the official 13.1 miles and {{ finishTime }} chip time.</p>
+  <p class="map-note hand">Route, distance, time and splits all straight from my watch.</p>
 </article>
 <p class="back"><a class="btn btn-tertiary" href="/cool-shit/">← All the cool shit</a></p>
 
@@ -134,7 +133,6 @@ finishTime: "2:01:52"  # official chip time, hours:minutes:seconds
     const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = String(s % 60).padStart(2, "0");
     return hours ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${Math.floor(s / 60)}:${sec}`;
   };
-  document.querySelector(".gnr-avg").textContent = fmt(FINISH / MILES, false);
 
   // How far along the drawn line each point is, so the red line can follow the runner.
   const lens = [0];
@@ -165,7 +163,7 @@ finishTime: "2:01:52"  # official chip time, hours:minutes:seconds
   });
   const last = document.createElement("tr");
   last.className = "finish-row";
-  last.innerHTML = `<th scope="row">13.1</th><td>${fmt(FINISH - SPLITS[SPLITS.length - 1], false)}</td><td>${fmt(FINISH)}</td>`;
+  last.innerHTML = `<th scope="row">${MILES}</th><td>${fmt(FINISH - SPLITS[SPLITS.length - 1], false)}</td><td>${fmt(FINISH)}</td>`;
   rows.appendChild(last);
 
   done.style.strokeDasharray = total;
@@ -174,7 +172,7 @@ finishTime: "2:01:52"  # official chip time, hours:minutes:seconds
     const p = at(secs);
     done.style.strokeDashoffset = total - p.len;
     runner.setAttribute("transform", `translate(${p.x} ${p.y})`);
-    mileOut.textContent = p.miles.toFixed(1);
+    mileOut.textContent = p.miles.toFixed(2);
     clock.textContent = `⏱ ${fmt(secs)}`;
     // Pace over the last minute or so of the race, in minutes per mile.
     const back = at(Math.max(0, secs - 90));
