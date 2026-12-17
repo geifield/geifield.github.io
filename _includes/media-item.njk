@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+<article class="post">
+  <p class="post-meta"><span class="sticker">{{ kind }}</span> <time datetime="{{ page.date | isoDate }}">{{ page.date | niceDate }}</time></p>
+  <h1>{{ title }}</h1>
+  <figure class="media-photo">
+    <img src="{{ photo }}" alt="{{ alt }}">
+  </figure>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>
+<p class="back"><a class="btn btn-tertiary" href="/media/">← All media</a></p>

@@ -196,6 +196,27 @@ main:has(.cards) { max-width: 68rem; }
 code { font-size: 0.9em; background: var(--paper); border: 2px solid var(--ink); padding: 0 0.3em; border-radius: 6px; }
 .back { margin-top: 3.5rem; }
 
+/* ---------- Media: photo grid and photo pages ---------- */
+main:has(.photos) { max-width: 68rem; }
+.photos { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 2rem; }
+.photo a {
+  display: block; text-decoration: none; padding: 0.75rem 0.75rem 0;
+  border: var(--line); border-radius: 18px; box-shadow: var(--shadow); background: var(--paper);
+  transition: transform .15s, box-shadow .15s;
+}
+.photo:nth-child(odd) a { transform: rotate(-1deg); }
+.photo:nth-child(even) a { transform: rotate(1deg); }
+.photo a:hover { background: var(--paper); transform: translate(-3px,-3px) rotate(0); box-shadow: 8px 8px 0 var(--ink); }
+.page ul.photos li::marker { content: none; }
+.page .photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); border-radius: 10px; box-shadow: none; margin: 0; }
+.photo-caption { display: flex; flex-direction: column; padding: 0.75rem 0.25rem 0.9rem; }
+.photo-title { font-family: var(--hand); font-size: 1.4rem; line-height: 1.2; }
+.photo time { font-weight: 700; font-size: 0.85rem; }
+.photo.c0 .photo-title { color: var(--ink); } .photo.c1 .photo-title { color: var(--accent); }
+.photo.c2 .photo-title { color: var(--btn2); } .photo.c3 .photo-title { color: var(--accent); }
+.media-photo { margin: 0 0 2rem; }
+.page .media-photo img { border: 4px solid var(--ink); border-radius: 20px; box-shadow: 10px 10px 0 var(--ink); margin: 0 auto; max-height: 80vh; width: auto; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--footer-bg); color: var(--footer-text); text-align: center; padding: 3rem 1.25rem; border-top: var(--line); }
 .site-footer a { color: var(--footer-text); }
