@@ -272,3 +272,8 @@ main:has(.photos), main:has(.folders) { max-width: 68rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* About page */
+.social-link { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.social-link svg { flex: none; }
+.disclaimer { margin-top: 2.5rem; font-size: 0.9rem; }
