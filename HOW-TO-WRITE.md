@@ -54,7 +54,7 @@ To **edit or delete** a post later, open its file on GitHub and click the ✏️
 
 ## Adding to the Media page
 
-The Media page is a photo wall. Each photo gets its own small file.
+The Media page sorts your photos into month folders, like **September '26**. Each photo gets its own small file, and **the date at the start of the file name decides which month folder it goes in**, so use the date the photo was taken. A new folder appears by itself the first time you add a photo from that month.
 
 1. Upload your picture to the `images` folder (see above), e.g. `beach-day.jpg`.
 2. Open `posts` → **`media`** and click **Add file → Create new file**.
