@@ -350,3 +350,8 @@ main:has(.photos), main:has(.folders) { max-width: 68rem; }
 .gnr-splits tbody th { font-weight: 800; }
 .gnr-splits tr.passed td, .gnr-splits tr.passed th { background: var(--btn3); }
 .gnr-splits tr.finish-row.passed td, .gnr-splits tr.finish-row.passed th { background: var(--accent); color: var(--sticker-text); }
+
+/* London Marathon: same map style, drawn but not animated */
+.lm-map .bridge circle { fill: var(--paper); stroke: var(--btn2); stroke-width: 2.5; }
+.lm-map .map-label .small { font-size: 18px; }
+.lm-map .map-label .note { fill: var(--accent); font-size: 22px; }

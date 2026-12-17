@@ -1,0 +1,86 @@
+---
+title: My London Marathon
+summary: Next up, 26.2 miles from Greenwich to The Mall. Here's the route I'll be running in April 2027.
+date: 2027-04-24
+permalink: /cool-shit/london-marathon/
+---
+{# Map drawing data lives in _data/londonMarathon.json. The route is drawn by hand from the course map. #}
+{% set lm = londonMarathon %}
+<article class="gnr">
+  <p class="post-meta"><span class="sticker">Coming soon</span> <span>24 &amp; 25 April 2027</span></p>
+  <h1>My London Marathon</h1>
+  <p class="lede">26.2 miles from Greenwich to The Mall, past the Cutty Sark, over Tower Bridge, round Canary Wharf and up to Big Ben. I haven't run it yet, so here's the plan.</p>
+
+  <figure class="gnr-map lm-map">
+    <svg viewBox="0 0 1000 {{ lm.H }}" role="img" aria-labelledby="lm-map-title">
+      <title id="lm-map-title">Hand-drawn map of the London Marathon route: starting in Greenwich, out east towards Woolwich, back west past the Cutty Sark, through Rotherhithe and over Tower Bridge, round the Isle of Dogs and Canary Wharf, then west along the Embankment past Big Ben to the finish on The Mall.</title>
+
+      <!-- The River Thames -->
+      <g class="river" aria-hidden="true">
+        <path class="river-edge" d="{{ lm.river }}"/>
+        <path class="river-water" d="{{ lm.river }}"/>
+      </g>
+      <text class="map-label river-label" x="800" y="132" transform="rotate(5 800 132)">River Thames</text>
+
+      <!-- Tower Bridge -->
+      {% set tb = lm.labels.tower %}
+      <g class="bridge" aria-hidden="true" transform="translate({{ tb[0] }} {{ tb[1] }})">
+        <path d="M-9 14 V -22 M9 14 V -22"/>
+        <path d="M-13 -22 L -9 -30 L -5 -22 M5 -22 L 9 -30 L 13 -22"/>
+        <path d="M-24 4 H 24 M -9 -14 H 9"/>
+      </g>
+
+      <!-- Big Ben -->
+      {% set bb = lm.labels.bigben %}
+      <g class="bridge" aria-hidden="true" transform="translate({{ bb[0] + 22 }} {{ bb[1] + 10 }})">
+        <path d="M-6 0 V -36 H 6 V 0 M-6 -36 L 0 -48 L 6 -36"/>
+        <circle cx="0" cy="-28" r="3.5"/>
+      </g>
+
+      <!-- The route: drawn, not animated, because I haven't run it yet! -->
+      <path class="route-done lm-route" d="{{ lm.route }}"/>
+
+      <g class="mile-markers" aria-hidden="true">
+        {% for m in lm.miles %}{% if not loop.last %}<g class="mile" transform="translate({{ m[0] }} {{ m[1] }})"><circle r="9"/><text y="1">{{ loop.index }}</text></g>{% endif %}{% endfor %}
+      </g>
+
+      <!-- Place names -->
+      {% set st = lm.labels.start %}{% set fi = lm.labels.finish %}
+      <g class="map-label" aria-hidden="true">
+        <text x="{{ st[0] + 26 }}" y="{{ st[1] + 10 }}" class="big">START</text>
+        <text x="{{ st[0] + 26 }}" y="{{ st[1] + 32 }}">Greenwich</text>
+        <text x="{{ lm.labels.woolwich[0] - 60 }}" y="{{ lm.labels.woolwich[1] - 18 }}">Woolwich</text>
+        <text x="{{ lm.labels.cutty[0] - 70 }}" y="{{ lm.labels.cutty[1] + 40 }}">Cutty Sark</text>
+        <text x="{{ tb[0] - 95 }}" y="{{ tb[1] + 52 }}">Tower Bridge</text>
+        <text x="{{ lm.labels.cw[0] + 4 }}" y="{{ lm.labels.cw[1] - 2 }}">Canary Wharf</text>
+        <text x="{{ lm.labels.iod[0] - 32 }}" y="{{ lm.labels.iod[1] + 4 }}" class="small">Isle of</text><text x="{{ lm.labels.iod[0] - 32 }}" y="{{ lm.labels.iod[1] + 22 }}" class="small">Dogs</text>
+        <text x="40" y="{{ bb[1] + 48 }}">Big Ben</text>
+        <text x="20" y="{{ fi[1] - 60 }}" class="big finish-label">FINISH!</text>
+        <text x="20" y="{{ fi[1] - 36 }}">The Mall</text>
+        <text x="20" y="{{ lm.H - 18 }}" class="note">not run yet... watch this space!</text>
+      </g>
+
+      <!-- Start and finish flags -->
+      <g class="flag" transform="translate({{ st[0] }} {{ st[1] }})" aria-hidden="true"><path d="M0 0 V-34"/><path class="flag-cloth" d="M0 -34 h20 l-5 7 l5 7 h-20 z"/></g>
+      <g class="flag flag-finish" transform="translate({{ fi[0] }} {{ fi[1] }})" aria-hidden="true"><path d="M0 0 V-34"/><path class="flag-cloth" d="M0 -34 h20 l-5 7 l5 7 h-20 z"/></g>
+    </svg>
+  </figure>
+
+  <ul class="gnr-stats">
+    <li class="card c0"><span class="stat-big">26.2</span><span class="hand">miles</span></li>
+    <li class="card c1"><span class="stat-big">24–25</span><span class="hand">April 2027</span></li>
+    <li class="card c2"><span class="stat-big lm-countdown">?</span><span class="hand">days to go</span></li>
+    <li class="card c3"><span class="stat-big">?:??:??</span><span class="hand">my finish time (TBC!)</span></li>
+  </ul>
+
+  <p class="map-note hand">Route drawn by hand from the course map, so it's close but not GPS-perfect. Once I've run it, this map comes to life.</p>
+</article>
+<p class="back"><a class="btn btn-tertiary" href="/cool-shit/">← All the cool shit</a></p>
+
+<script>
+  // Days until the race weekend starts.
+  (() => {
+    const days = Math.ceil((Date.UTC(2027, 3, 24) - Date.now()) / 86400000);
+    document.querySelector(".lm-countdown").textContent = days > 0 ? days : "0";
+  })();
+</script>
