@@ -1,0 +1,6 @@
+{
+  "layout": "media-item.njk",
+  "tags": ["media"],
+  "kind": "Media",
+  "permalink": "/media/{{ page.fileSlug }}/"
+}

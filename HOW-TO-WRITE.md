@@ -52,6 +52,27 @@ To **edit or delete** a post later, open its file on GitHub and click the ✏️
 
 (The description helps people using screen readers — say what's in the picture.)
 
+## Adding to the Media page
+
+The Media page is a photo wall. Each photo gets its own small file.
+
+1. Upload your picture to the `images` folder (see above), e.g. `beach-day.jpg`.
+2. Open `posts` → **`media`** and click **Add file → Create new file**.
+3. Name it with the date and a short title, e.g. `2027-01-10-beach-day.md`.
+4. Paste in this and fill it in:
+
+```
+---
+title: Beach day
+photo: /images/beach-day.jpg
+alt: Waves rolling onto a sandy beach on a sunny afternoon
+---
+
+Optional: a few lines about what you were up to.
+```
+
+5. Commit, and it appears on the Media page a minute or two later.
+
 ## Drafts
 
 Add `draft: true` between the `---` lines to keep a post off the live site until it's ready. Remember: drafts are still visible to anyone looking at your repository on GitHub.
