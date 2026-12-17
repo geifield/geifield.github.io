@@ -1,0 +1,15 @@
+<ul class="photos">
+{% for item in items %}
+  <li class="photo c{{ loop.index0 % 4 }}">
+    <a href="{{ item.url }}">
+      <img src="{{ item.data.photo }}" alt="{{ item.data.alt }}" loading="lazy">
+      <span class="photo-caption">
+        <span class="photo-title">{{ item.data.title }}</span>
+        <time datetime="{{ item.date | isoDate }}">{{ item.date | niceDate }}</time>
+      </span>
+    </a>
+  </li>
+{% else %}
+  <li class="card empty">Nothing here yet. Watch this space!</li>
+{% endfor %}
+</ul>

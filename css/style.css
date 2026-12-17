@@ -197,7 +197,39 @@ code { font-size: 0.9em; background: var(--paper); border: 2px solid var(--ink);
 .back { margin-top: 3.5rem; }
 
 /* ---------- Media: photo grid and photo pages ---------- */
-main:has(.photos) { max-width: 68rem; }
+main:has(.photos), main:has(.folders) { max-width: 68rem; }
+.back-top { margin: 0 0 1rem; font-weight: 700; }
+
+/* Month folders */
+.page ul.folders li::marker { content: none; }
+.folders { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2.5rem 2rem; }
+.folder a { display: block; position: relative; text-decoration: none; color: var(--ink); transition: transform .15s; }
+.folder a:hover { background: none; transform: translate(-3px,-3px); }
+.folder-tab {
+  display: block; width: 45%; height: 1.4rem; margin-left: 1rem;
+  border: var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--fold);
+}
+.folder-body {
+  display: flex; flex-direction: column; position: relative; margin-top: -3px;
+  padding: 1rem 1.1rem 1.1rem; border: var(--line); border-radius: 4px 18px 18px 18px;
+  background: var(--fold); box-shadow: var(--shadow); transition: box-shadow .15s;
+}
+.folder a:hover .folder-body { box-shadow: 8px 8px 0 var(--ink); }
+.folder.f0 { --fold: var(--card0); } .folder.f1 { --fold: var(--card1); }
+.folder.f2 { --fold: var(--card2); } .folder.f3 { --fold: var(--card3); }
+.folder-peek { display: flex; height: 7.5rem; margin-bottom: 0.9rem; }
+.page .folder-peek img {
+  width: 6rem; height: 7rem; object-fit: cover; margin: 0 -1.6rem 0 0; box-shadow: none;
+  border: 3px solid var(--paper); outline: 2px solid var(--ink); border-radius: 8px;
+  transform: rotate(-5deg); transition: transform .2s;
+}
+.page .folder-peek img:nth-child(2) { transform: rotate(3deg) translateY(4px); }
+.page .folder-peek img:nth-child(3) { transform: rotate(8deg); }
+.folder a:hover .folder-peek img { transform: rotate(-8deg) translateY(-6px); }
+.folder a:hover .folder-peek img:nth-child(2) { transform: rotate(2deg) translateY(-10px); }
+.folder a:hover .folder-peek img:nth-child(3) { transform: rotate(12deg) translateY(-4px); }
+.folder-name { font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; font-stretch: 85%; }
+.folder-count { font-family: var(--hand); font-size: 1.2rem; }
 .photos { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 2rem; }
 .photo a {
   display: block; text-decoration: none; padding: 0.75rem 0.75rem 0;

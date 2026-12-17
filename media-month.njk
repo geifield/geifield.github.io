@@ -1,0 +1,15 @@
+---
+layout: base.njk
+pagination:
+  data: collections.mediaMonths
+  size: 1
+  alias: month
+permalink: "/media/{{ month.slug }}/"
+eleventyComputed:
+  title: "{{ month.label }} · Media"
+---
+<p class="back-top"><a href="/media/">← All months</a></p>
+<h1 class="page-title">{{ month.label }}</h1>
+<p class="lede">{{ month.items.length }} {{ "photo" if month.items.length == 1 else "photos" }} from this month.</p>
+{% set items = month.items %}
+{% include "photo-wall.njk" %}

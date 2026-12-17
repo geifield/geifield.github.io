@@ -36,6 +36,25 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("newestFirst", (arr) => [...(arr || [])].reverse());
   eleventyConfig.addFilter("take", (arr, n) => (arr || []).slice(0, n));
 
+  // Media photos grouped into month folders, newest month first.
+  // A photo goes in the folder for the date at the start of its file name.
+  eleventyConfig.addCollection("mediaMonths", (api) => {
+    const months = new Map();
+    for (const item of api.getFilteredByTag("media")) {
+      const d = new Date(item.date);
+      const key = d.toISOString().slice(0, 7); // e.g. "2026-09"
+      if (!months.has(key)) {
+        const month = d.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
+        months.set(key, { slug: key, label: `${month} '${key.slice(2, 4)}`, items: [] });
+      }
+      months.get(key).items.push(item);
+    }
+    return [...months.values()]
+      .sort((a, b) => b.slug.localeCompare(a.slug))
+      .map((m) => ({ ...m, items: m.items.sort((a, b) => b.date - a.date) }));
+  });
+  eleventyConfig.addFilter("monthSlug", (d) => new Date(d).toISOString().slice(0, 7));
+
   // A feed so people can follow along in a reader app.
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",

@@ -11,4 +11,4 @@ layout: base.njk
     {{ content | safe }}
   </div>
 </article>
-<p class="back"><a class="btn btn-tertiary" href="/media/">← All media</a></p>
+{% set ms = page.date | monthSlug %}<p class="back"><a class="btn btn-tertiary" href="/media/{{ ms }}/">← Back to this month</a></p>
