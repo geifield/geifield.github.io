@@ -1,0 +1,6 @@
+{
+  "layout": "base.njk",
+  "tags": ["coolshit"],
+  "kind": "Cool thing",
+  "pageClass": "fun"
+}

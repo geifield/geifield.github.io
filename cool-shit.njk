@@ -1,0 +1,9 @@
+---
+layout: base.njk
+title: Cool shit
+permalink: /cool-shit/
+---
+<h1 class="page-title">Cool shit</h1>
+<p class="lede">Fun little projects, toys and experiments. No real reason, just because they're cool.</p>
+{% set items = collections.coolshit | newestFirst %}
+{% include "post-cards.njk" %}
