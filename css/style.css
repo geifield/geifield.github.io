@@ -285,3 +285,61 @@ main:has(.photos), main:has(.folders) { max-width: 68rem; }
 .social-link { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; }
 .social-link svg { flex: none; }
 .disclaimer { margin-top: 2.5rem; font-size: 0.9rem; }
+
+/* ---------- Cool shit: Great North Run map ---------- */
+.gnr h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-stretch: 85%; margin: 0 0 1rem; }
+.gnr-map {
+  margin: 2.5rem 0 2rem; padding: 0.75rem; background: var(--paper);
+  border: 4px solid var(--ink); border-radius: 22px; box-shadow: 10px 10px 0 var(--ink);
+}
+.gnr-map svg { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 14px; background: var(--bg); overflow: hidden; }
+.gnr-map .sea { fill: var(--card0); stroke: var(--ink); stroke-width: 3; filter: url(#wobble); }
+.gnr-map .waves path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; opacity: .5; }
+.gnr-map .river-edge { fill: none; stroke: var(--ink); stroke-width: 20; stroke-linecap: round; }
+.gnr-map .river-water { fill: none; stroke: var(--card0); stroke-width: 14; stroke-linecap: round; }
+.gnr-map .bridge path { fill: none; stroke: var(--btn2); stroke-width: 4; stroke-linecap: round; }
+.gnr-map .arrows path { fill: var(--accent); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.gnr-map .arrows .smoke { fill: none; stroke: var(--ink); stroke-dasharray: 3 6; opacity: .45; }
+.gnr-map .arrows { animation: flypast 6s ease-in-out infinite; }
+@keyframes flypast { 50% { transform: translate(14px, -6px); } }
+.gnr-map .route-ghost { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .45; }
+.gnr-map .route-done { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.gnr-map .mile circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; transition: fill .3s; }
+.gnr-map .mile text { font: 800 11px var(--display); text-anchor: middle; dominant-baseline: middle; fill: var(--ink); }
+.gnr-map .mile.passed circle { fill: var(--btn3); }
+.gnr-map .mile { transition: transform .3s; }
+.gnr-map .map-label, .gnr-map text.map-label { font-family: var(--hand); font-size: 22px; fill: var(--ink); }
+.gnr-map .map-label .big { font-family: var(--display); font-weight: 800; font-size: 22px; fill: var(--btn2); }
+.gnr-map .map-label .finish-label { fill: var(--accent); font-size: 26px; transform-box: fill-box; transform-origin: center; }
+.gnr-map.finished .finish-label { animation: wiggle .5s ease-in-out 3; }
+@keyframes wiggle { 25% { transform: rotate(-6deg) scale(1.1); } 75% { transform: rotate(6deg) scale(1.1); } }
+.gnr-map .sea-label, .gnr-map .river-label { fill: var(--btn2); opacity: .9; }
+.gnr-map .flag path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.gnr-map .flag .flag-cloth { fill: var(--btn2); stroke-width: 2; }
+.gnr-map .flag-finish .flag-cloth { fill: var(--accent); transform-origin: 0 -27px; }
+.gnr-map .flag-finish.waving .flag-cloth { animation: wave .4s ease-in-out infinite alternate; }
+@keyframes wave { to { transform: skewY(-12deg) scaleX(.85); } }
+.gnr-map .runner circle { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }
+.gnr-map .runner text { font: 400 13px var(--hand); fill: var(--sticker-text); text-anchor: middle; dominant-baseline: middle; }
+.gnr-map.running .runner-bob { animation: bob-run .3s ease-in-out infinite alternate; }
+@keyframes bob-run { to { transform: translateY(-4px); } }
+
+.gnr-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 1.1rem 0.5rem 0.4rem; }
+.gnr-play { font-family: inherit; font-size: 1rem; cursor: pointer; min-width: 11.5rem; }
+.gnr-readout { font-weight: 800; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.gnr-readout .hand { font-weight: 400; font-size: 1.3rem; }
+.gnr-clock { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.gnr-progress { flex: 1 1 10rem; height: 1rem; border: var(--line); border-radius: 999px; background: var(--bg); overflow: hidden; }
+.gnr-progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+
+.gnr-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem; }
+.gnr-stats .card { align-items: flex-start; }
+.gnr-stats .card:nth-child(odd) { transform: rotate(-1deg); }
+.gnr-stats .card:nth-child(even) { transform: rotate(1deg); }
+.stat-big { font-weight: 800; font-size: 2.6rem; line-height: 1; font-stretch: 80%; }
+.gnr-stats .hand { font-size: 1.3rem; line-height: 1.2; }
+.map-note { font-size: 1.2rem; color: var(--btn2); margin-top: 2rem; }
+@media (max-width: 760px) {
+  .gnr-map { padding: 0.4rem; box-shadow: 6px 6px 0 var(--ink); }
+  .gnr-readout { font-size: 1.3rem; }
+}
