@@ -6,11 +6,11 @@ permalink: /about/
 
 # About me
 
-Hello, hello! I'm George, a 26-year-old product manager currently working at DEFRA.
+Hello, hello! I'm George, a 26-year-old product manager currently at NHS England, working with the bowel cancer screening team on digitising paper communications.
 
 <img src="/images/george-about.jpg" width="516" height="688" alt="George smiling at the camera in a maroon cap and white T-shirt" style="max-width: 20rem;">
 
-Before that I was at NHS England, working with the bowel cancer screening team on digitising paper communications.
+Next stop: DEFRA, where I start in January.
 
 I live in the North East. When I'm not working, you'll probably find me out for a run, eating something good, or chilling out with friends.
 
