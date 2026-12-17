@@ -40,11 +40,6 @@ permalink: /cool-shit/great-north-run/
         <path d="M-14 -10 V 0 M0 -21 V -2 M14 -15 V -3"/>
       </g>
 
-      <!-- Red Arrows doing their flypast -->
-      <g aria-hidden="true" transform="translate(60 -170)"><g class="arrows">
-        <path d="M150 250 l14 -6 l-4 6 l4 6 z"/><path d="M170 238 l14 -6 l-4 6 l4 6 z"/><path d="M170 262 l14 -6 l-4 6 l4 6 z"/>
-        <path class="smoke" d="M120 250 h28 M140 238 h28 M140 262 h28"/>
-      </g></g>
 
       <!-- The route from my watch: a faint guide, then the red line that draws itself -->
       {% set routeD %}M{% for p in run.pts %}{{ p[0] }} {{ p[1] }} {% endfor %}{% endset %}
