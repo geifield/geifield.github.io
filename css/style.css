@@ -298,10 +298,6 @@ main:has(.photos), main:has(.folders) { max-width: 68rem; }
 .gnr-map .river-edge { fill: none; stroke: var(--ink); stroke-width: 20; stroke-linecap: round; }
 .gnr-map .river-water { fill: none; stroke: var(--card0); stroke-width: 14; stroke-linecap: round; }
 .gnr-map .bridge path { fill: none; stroke: var(--btn2); stroke-width: 4; stroke-linecap: round; }
-.gnr-map .arrows path { fill: var(--accent); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
-.gnr-map .arrows .smoke { fill: none; stroke: var(--ink); stroke-dasharray: 3 6; opacity: .45; }
-.gnr-map .arrows { animation: flypast 6s ease-in-out infinite; }
-@keyframes flypast { 50% { transform: translate(14px, -6px); } }
 .gnr-map .route-ghost { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .45; }
 .gnr-map .route-done { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .gnr-map .mile circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; transition: fill .3s; }
@@ -343,3 +339,14 @@ main:has(.photos), main:has(.folders) { max-width: 68rem; }
   .gnr-map { padding: 0.4rem; box-shadow: 6px 6px 0 var(--ink); }
   .gnr-readout { font-size: 1.3rem; }
 }
+.gnr-pace { font-size: 1.3rem; color: var(--btn2); min-width: 6.5rem; }
+.gnr-splits-title { margin-top: 3.5rem; }
+.gnr-splits {
+  width: 100%; max-width: 30rem; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums;
+  background: var(--paper); border: var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden;
+}
+.gnr-splits th, .gnr-splits td { padding: 0.45rem 1rem; text-align: left; border-bottom: 2px solid var(--bg); transition: background .3s; }
+.gnr-splits thead th { background: var(--ink); color: var(--bg); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.gnr-splits tbody th { font-weight: 800; }
+.gnr-splits tr.passed td, .gnr-splits tr.passed th { background: var(--btn3); }
+.gnr-splits tr.finish-row.passed td, .gnr-splits tr.finish-row.passed th { background: var(--accent); color: var(--sticker-text); }
