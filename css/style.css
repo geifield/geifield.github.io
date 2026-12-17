@@ -187,6 +187,14 @@ main:has(.cards) { max-width: 68rem; }
 .prose h2, .page h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
 .prose h3, .page h3 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
 .prose img, .page img { border: var(--line); border-radius: 16px; box-shadow: var(--shadow); margin: 2rem 0; }
+/* A photo in a post with a hand-written note and arrow pointing at it */
+.post-photo { position: relative; margin: 4.5rem 0 2.5rem; }
+.prose .post-photo img { margin: 0; transform: rotate(-1deg); }
+.photo-note {
+  position: absolute; top: -3.4rem; right: 0.5rem; font-size: clamp(1.1rem, 4.6vw, 1.5rem); white-space: nowrap; transform: rotate(3deg);
+  display: flex; align-items: flex-start; gap: 0.35rem;
+}
+.photo-note svg { width: clamp(3rem, 12vw, 4.25rem); margin-top: 0.9rem; margin-bottom: -2rem; position: relative; z-index: 1; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .prose blockquote, .page blockquote {
   margin: 2rem 0; padding: 1rem 1.25rem; background: var(--quote); border: var(--line); border-radius: 16px;
   box-shadow: var(--shadow); font-size: 1.15rem; font-weight: 600;
